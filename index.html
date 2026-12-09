@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PUDO Partner Questionnaire (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E60012;
+    --red-dark: #B8000E;
+    --red-soft: #FDE8EA;
+    --ink: #222428;
+    --ink-2: #4A4D55;
+    --muted: #7A7E88;
+    --line: #E3E5E9;
+    --bg: #F5F6F8;
+    --white: #FFFFFF;
+    --ok: #1F8A4C;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { scroll-padding-top: 80px; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .demo-banner {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--ink); color: #fff;
+    font-size: 13px; font-weight: 500;
+    padding: 9px 16px; text-align: center;
+    border-bottom: 3px solid var(--red);
+  }
+  .demo-banner strong { color: #FFB3B9; font-weight: 700; }
+  header.brand {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand-inner {
+    max-width: 760px; margin: 0 auto; padding: 18px 16px;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  .wordmark { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--red); }
+  .wordmark-sub { font-weight: 600; font-size: 15px; color: var(--ink-2); }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .lead { color: var(--ink-2); margin: 0 0 22px; }
+
+  /* Progress */
+  .progress { margin-bottom: 20px; }
+  .progress-bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; background: var(--red); transition: width .3s ease; }
+  .steps { list-style: none; padding: 0; margin: 12px 0 0; display: flex; justify-content: space-between; gap: 4px; }
+  .steps li { flex: 1; text-align: center; font-size: 12px; color: var(--muted); font-weight: 500; }
+  .steps .dot {
+    width: 28px; height: 28px; margin: 0 auto 4px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; font-size: 13px;
+    background: var(--white); border: 2px solid var(--line); color: var(--muted);
+  }
+  .steps li.active { color: var(--ink); }
+  .steps li.active .dot { border-color: var(--red); color: var(--red); }
+  .steps li.done .dot { background: var(--red); border-color: var(--red); color: #fff; }
+  .progress-text { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  /* Card */
+  .card {
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.03);
+  }
+  .card h2 { font-size: 20px; margin: 0 0 4px; }
+  .card .hint { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  fieldset.step { border: 0; padding: 0; margin: 0; display: none; }
+  fieldset.step.current { display: block; }
+
+  .field { margin-bottom: 18px; }
+  .field > label, .field > .label {
+    display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px;
+  }
+  .req { color: var(--red); margin-left: 2px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  input[type=text], input[type=email], input[type=tel], input[type=number], input[type=date], input[type=time], select, textarea {
+    width: 100%; font: inherit; font-size: 15px; color: var(--ink);
+    padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { min-height: 84px; resize: vertical; }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft);
+  }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choice {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--line); border-radius: 8px; padding: 9px 12px;
+    font-size: 14px; cursor: pointer; background: #fff; user-select: none;
+  }
+  .choice:has(input:checked) { border-color: var(--red); background: var(--red-soft); }
+  .choice input { accent-color: var(--red); margin: 0; }
+
+  .hours { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .hours td { padding: 6px 4px; vertical-align: middle; }
+  .hours td:first-child { font-weight: 600; width: 92px; }
+  .hours input[type=time] { padding: 8px; font-size: 14px; }
+  .hours .closed { white-space: nowrap; font-size: 13px; color: var(--ink-2); }
+  .hours .closed input { accent-color: var(--red); }
+
+  .error-msg { color: var(--red-dark); font-size: 13px; margin-top: 5px; display: none; }
+  .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: var(--red); }
+  .field.invalid .choice { border-color: #F3A3AA; }
+  .field.invalid .error-msg { display: block; }
+  .step-error {
+    display: none; background: var(--red-soft); color: var(--red-dark);
+    border-radius: 8px; padding: 10px 12px; font-size: 14px; margin-bottom: 16px; font-weight: 500;
+  }
+  .step-error.show { display: block; }
+  .conditional { display: none; }
+  .conditional.show { display: block; }
+
+  .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+  button {
+    font: inherit; font-weight: 600; font-size: 15px; border-radius: 8px; cursor: pointer;
+    padding: 12px 20px; border: 1.5px solid transparent;
+  }
+  .btn-primary { background: var(--red); color: #fff; }
+  .btn-primary:hover { background: var(--red-dark); }
+  .btn-secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn-secondary:hover { border-color: var(--ink-2); }
+  .btn-secondary[hidden] { display: none; }
+  .spacer { flex: 1; }
+
+  /* Summary */
+  #summary { display: none; }
+  #summary.show { display: block; }
+  .success {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: #E9F6EF; color: var(--ok); border-radius: 8px; padding: 12px 14px; margin-bottom: 20px; font-size: 14px;
+  }
+  .success b { display: block; color: #146B39; }
+  .sum-section { margin-bottom: 20px; }
+  .sum-section h3 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--red);
+    margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+  }
+  dl.sum { margin: 0; display: grid; grid-template-columns: minmax(130px, 38%) 1fr; gap: 6px 14px; font-size: 14px; }
+  dl.sum dt { color: var(--muted); }
+  dl.sum dd { margin: 0; font-weight: 500; word-break: break-word; }
+  .sum-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 16px 32px; }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 22px; }
+    .card { padding: 18px 16px; }
+    .row { grid-template-columns: 1fr; gap: 0; }
+    .steps .label-txt { display: none; }
+    .hours td:first-child { width: 48px; }
+    .hours .day-long { display: none; }
+    dl.sum { grid-template-columns: 1fr; gap: 0; }
+    dl.sum dd { margin-bottom: 8px; }
+    .nav button { flex: 1; }
+    .nav .spacer { display: none; }
+  }
+  @media (min-width: 561px) { .hours .day-short { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="demo-banner" role="note">
+  <strong>Demo / draft questionnaire</strong>, not an official J&amp;T Express form. Answers are not submitted or stored.
+</div>
+
+<header class="brand">
+  <div class="brand-inner">
+    <span class="wordmark">J&amp;T Express</span>
+    <span class="wordmark-sub">· PUDO Network</span>
+  </div>
+</header>
+
+<main>
+  <h1>Become a PUDO partner shop</h1>
+  <p class="lead">Tell us about your shop. Customers could pick up and drop off parcels with you. The questionnaire takes about 5 minutes.</p>
+
+  <div class="progress" aria-live="polite">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <ol class="steps" id="stepList">
+      <li><div class="dot">1</div><span class="label-txt">Shop</span></li>
+      <li><div class="dot">2</div><span class="label-txt">Capacity</span></li>
+      <li><div class="dot">3</div><span class="label-txt">Experience</span></li>
+      <li><div class="dot">4</div><span class="label-txt">Interest</span></li>
+      <li><div class="dot">5</div><span class="label-txt">Contact</span></li>
+    </ol>
+    <div class="progress-text" id="progressText"></div>
+  </div>
+
+  <form id="form" class="card" novalidate>
+    <div class="step-error" id="stepError">Please complete the highlighted fields.</div>
+
+    <!-- Step 1: Shop -->
+    <fieldset class="step" data-step="1">
+      <h2>1. Your shop</h2>
+      <p class="hint">Basic information about your business and location.</p>
+
+      <div class="field">
+        <label for="shop_name">Shop name<span class="req">*</span></label>
+        <input type="text" id="shop_name" name="shop_name" required autocomplete="organization">
+        <div class="error-msg">Please enter the name of your shop.</div>
+      </div>
+
+      <div class="field">
+        <label for="business_type">Type of business<span class="req">*</span></label>
+        <select id="business_type" name="business_type" required>
+          <option value="">Please select</option>
+          <option>Convenience store / kiosk</option>
+          <option>Supermarket</option>
+          <option>Petrol station</option>
+          <option>Stationery / bookshop</option>
+          <option>Mobile phone / electronics shop</option>
+          <option>Pharmacy / drugstore</option>
+          <option>Dry cleaner / tailor</option>
+          <option>Café / bakery</option>
+          <option>Other</option>
+        </select>
+        <div class="error-msg">Please select a type of business.</div>
+      </div>
+      <div class="field conditional" id="business_other_wrap">
+        <label for="business_type_other">Please specify<span class="req">*</span></label>
+        <input type="text" id="business_type_other" name="business_type_other">
+        <div class="error-msg">Please describe your type of business.</div>
+      </div>
+
+      <div class="field">
+        <label for="street">Street and house number<span class="req">*</span></label>
+        <input type="text" id="street" name="street" required autocomplete="street-address">
+        <div class="error-msg">Please enter the address.</div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="postcode">Postcode<span class="req">*</span></label>
+          <input type="text" id="postcode" name="postcode" required autocomplete="postal-code" inputmode="numeric">
+          <div class="error-msg">Please enter the postcode.</div>
+        </div>
+        <div class="field">
+          <label for="city">City<span class="req">*</span></label>
+          <input type="text" id="city" name="city" required autocomplete="address-level2">
+          <div class="error-msg">Please enter the city.</div>
+        </div>
+      </div>
+
+      <div class="field" id="hours_field">
+        <span class="label">Opening hours (Monday to Saturday)<span class="req">*</span></span>
+        <table class="hours" id="hoursTable"></table>
+        <div class="error-msg">Please enter opening and closing times for each open day (closing after opening).</div>
+      </div>
+
+      <div class="field" data-group="sunday">
+        <span class="label">Open on Sundays?<span class="req">*</span></span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="sunday_open" value="Yes" required> Yes</label>
+          <label class="choice"><input type="radio" name="sunday_open" value="No"> No</label>
+        </div>
+        <div class="error-msg">Please choose an option.</div>
+      </div>
+      <div class="row conditional" id="sunday_hours_wrap">
+        <div class="field">
+          <label for="sun_open">Sunday opening<span class="req">*</span></label>
+          <input type="time" id="sun_open" name="sun_open">
+          <div class="error-msg">Please enter a time.</div>
+        </div>
+        <div class="field">
+          <label for="sun_close">Sunday closing<span class="req">*</span></label>
+          <input type="time" id="sun_close" name="sun_close">
+          <div class="error-msg">Closing must be after opening.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Step 2: Capacity -->
+    <fieldset class="step" data-step="2">
+      <h2>2. Capacity</h2>
+      <p class="hint">Space, volume and staffing available for parcels.</p>
+
+      <div class="row">
+        <div class="field">
+          <label for="storage_m2">Storage space for parcels (m²)<span class="req">*</span></label>
+          <input type="number" id="storage_m2" name="storage_m2" min="0.5" step="0.5" required inputmode="decimal">
+          <div class="error-msg">Please enter a value of at least 0.5 m².</div>
+        </div>
+        <div class="field">
+          <label for="parcels_per_day">Expected parcels per day<span class="req">*</span></label>
+          <select id="parcels_per_day" name="parcels_per_day" required>
+            <option value="">Please select</option>
+            <option>Up to 20</option>
+            <option>21 to 50</option>
+            <option>51 to 100</option>
+            <option>More than 100</option>
+          </select>
+          <div class="error-msg">Please select a range.</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">Can parcels be stored securely overnight?<span class="req">*</span></span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="overnight_storage" value="Yes, locked room" required> Yes, locked room</label>
+          <label class="choice"><input type="radio" name="overnight_storage" value="Yes, behind the counter"> Yes, behind the counter</label>
+          <label class="choice"><input type="radio" name="overnight_storage" value="No"> No</label>
+        </div>
+        <div class="error-msg">Please choose an option.</div>
+      </div>
+
+      <div class="field">
+        <span class="label">Equipment available<span class="req">*</span></span>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="equipment" value="Stable internet connection"> Stable internet connection</label>
+          <label class="choice"><input type="checkbox" name="equipment" value="Smartphone (Android/iOS)"> Smartphone (Android/iOS)</label>
+          <label class="choice"><input type="checkbox" name="equipment" value="Computer / tablet"> Computer / tablet</label>
+          <label class="choice"><input type="checkbox" name="equipment" value="Label printer"> Label printer</label>
+          <label class="choice"><input type="checkbox" name="equipment" value="None of these"> None of these</label>
+        </div>
+        <div class="error-msg">Please select at least one option.</div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="staff_count">Staff on duty during opening hours<span class="req">*</span></label>
+          <select id="staff_count" name="staff_count" required>
+            <option value="">Please select</option>
+            <option>1 person</option>
+            <option>2 persons</option>
+            <option>3 to 5 persons</option>
+            <option>More than 5 persons</option>
+          </select>
+          <div class="error-msg">Please select an option.</div>
+        </div>
+        <div class="field">
+          <label for="languages">Languages spoken by staff</label>
+          <input type="text" id="languages" name="languages" placeholder="e.g. English, German, Turkish">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Step 3: Experience -->
+    <fieldset class="step" data-step="3">
+      <h2>3. Experience</h2>
+      <p class="hint">Are you already part of another parcel network?</p>
+
+      <div class="field">
+        <span class="label">Current or past partner of other networks<span class="req">*</span></span>
+        <div class="choices" id="networks">
+          <label class="choice"><input type="checkbox" name="networks" value="DHL"> DHL</label>
+          <label class="choice"><input type="checkbox" name="networks" value="Hermes"> Hermes</label>
+          <label class="choice"><input type="checkbox" name="networks" value="DPD"> DPD</label>
+          <label class="choice"><input type="checkbox" name="networks" value="GLS"> GLS</label>
+          <label class="choice"><input type="checkbox" name="networks" value="UPS"> UPS</label>
+          <label class="choice"><input type="checkbox" name="networks" value="Other"> Other</label>
+          <label class="choice"><input type="checkbox" name="networks" value="None"> None</label>
+        </div>
+        <div class="error-msg">Please select at least one option (or "None").</div>
+      </div>
+
+      <div class="conditional" id="experience_wrap">
+        <div class="field">
+          <label for="networks_other">Other networks</label>
+          <input type="text" id="networks_other" name="networks_other" placeholder="Only if you selected Other">
+        </div>
+        <div class="field">
+          <span class="label">Overall satisfaction with your current network(s)<span class="req">*</span></span>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="satisfaction" value="1 (very unsatisfied)"> 1</label>
+            <label class="choice"><input type="radio" name="satisfaction" value="2"> 2</label>
+            <label class="choice"><input type="radio" name="satisfaction" value="3"> 3</label>
+            <label class="choice"><input type="radio" name="satisfaction" value="4"> 4</label>
+            <label class="choice"><input type="radio" name="satisfaction" value="5 (very satisfied)"> 5</label>
+          </div>
+          <div class="error-msg">Please rate from 1 (very unsatisfied) to 5 (very satisfied).</div>
+        </div>
+        <div class="field">
+          <label for="experience_notes">What works well, what could be better?</label>
+          <textarea id="experience_notes" name="experience_notes"></textarea>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Step 4: Interest -->
+    <fieldset class="step" data-step="4">
+      <h2>4. Your interest</h2>
+      <p class="hint">Which services would you like to offer?</p>
+
+      <div class="field">
+        <span class="label">Services<span class="req">*</span></span>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="services" value="Pick-up (customers collect parcels)"> Pick-up</label>
+          <label class="choice"><input type="checkbox" name="services" value="Drop-off (customers send parcels)"> Drop-off</label>
+          <label class="choice"><input type="checkbox" name="services" value="Returns"> Returns</label>
+        </div>
+        <div class="error-msg">Please select at least one service.</div>
+      </div>
+
+      <div class="field">
+        <span class="label">Preferred compensation model<span class="req">*</span></span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="compensation" value="Fee per parcel" required> Fee per parcel</label>
+          <label class="choice"><input type="radio" name="compensation" value="Monthly flat fee"> Monthly flat fee</label>
+          <label class="choice"><input type="radio" name="compensation" value="Flat fee plus per-parcel bonus"> Flat fee plus per-parcel bonus</label>
+          <label class="choice"><input type="radio" name="compensation" value="No preference"> No preference</label>
+        </div>
+        <div class="error-msg">Please choose an option.</div>
+      </div>
+
+      <div class="field">
+        <label for="start_date">Earliest possible start<span class="req">*</span></label>
+        <input type="date" id="start_date" name="start_date" required>
+        <div class="error-msg">Please enter a date that is not in the past.</div>
+      </div>
+
+      <div class="field">
+        <label for="interest_notes">Anything else we should know?</label>
+        <textarea id="interest_notes" name="interest_notes"></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Step 5: Contact -->
+    <fieldset class="step" data-step="5">
+      <h2>5. Contact</h2>
+      <p class="hint">Who should we get in touch with?</p>
+
+      <div class="field">
+        <label for="contact_name">Contact person<span class="req">*</span></label>
+        <input type="text" id="contact_name" name="contact_name" required autocomplete="name">
+        <div class="error-msg">Please enter a name.</div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="phone">Phone<span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+49 ...">
+          <div class="error-msg">Please enter a valid phone number.</div>
+        </div>
+        <div class="field">
+          <label for="email">Email<span class="req">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+          <div class="error-msg">Please enter a valid email address.</div>
+        </div>
+      </div>
+      <div class="field">
+        <span class="label">Preferred contact method</span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="contact_method" value="Phone"> Phone</label>
+          <label class="choice"><input type="radio" name="contact_method" value="Email" checked> Email</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="choice" style="align-items:flex-start">
+          <input type="checkbox" name="consent" id="consent" value="Yes" style="margin-top:3px">
+          <span>I agree that the information provided may be used to contact me about the PUDO partner programme. (Demo only: nothing is submitted or stored.)<span class="req">*</span></span>
+        </label>
+        <div class="error-msg">Please confirm the consent.</div>
+      </div>
+    </fieldset>
+
+    <div class="nav">
+      <button type="button" class="btn-secondary" id="backBtn">Back</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn-primary" id="nextBtn">Next</button>
+    </div>
+  </form>
+
+  <section id="summary" class="card" aria-live="polite">
+    <div class="success">
+      <div><b>Thank you, your answers are complete.</b>This is a demo: nothing has been sent or stored. You can download your answers below.</div>
+    </div>
+    <h2 style="margin:0 0 16px">Summary of your answers</h2>
+    <div id="summaryContent"></div>
+    <div class="sum-actions">
+      <button type="button" class="btn-primary" id="downloadBtn">Download answers (JSON)</button>
+      <button type="button" class="btn-secondary" id="editBtn">Edit answers</button>
+      <button type="button" class="btn-secondary" id="resetBtn">Start over</button>
+    </div>
+  </section>
+</main>
+
+<footer>Demo questionnaire for illustration purposes. Not affiliated with or endorsed by J&amp;T Express.</footer>
+
+<script>
+(function () {
+  "use strict";
+  var DAYS = [
+    ["mon", "Monday", "Mon"], ["tue", "Tuesday", "Tue"], ["wed", "Wednesday", "Wed"],
+    ["thu", "Thursday", "Thu"], ["fri", "Friday", "Fri"], ["sat", "Saturday", "Sat"]
+  ];
+  var STEP_TITLES = ["Shop", "Capacity", "Experience", "Interest", "Contact"];
+  var TOTAL = 5;
+  var current = 1;
+
+  var form = document.getElementById("form");
+  var steps = form.querySelectorAll("fieldset.step");
+  var stepItems = document.querySelectorAll("#stepList li");
+  var backBtn = document.getElementById("backBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var stepError = document.getElementById("stepError");
+  var summary = document.getElementById("summary");
+
+  // Build opening hours table
+  var hoursTable = document.getElementById("hoursTable");
+  DAYS.forEach(function (d) {
+    var tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td><span class="day-long">' + d[1] + '</span><span class="day-short">' + d[2] + '</span></td>' +
+      '<td><input type="time" name="' + d[0] + '_open" value="08:00" aria-label="' + d[1] + ' opening"></td>' +
+      '<td><input type="time" name="' + d[0] + '_close" value="' + (d[0] === "sat" ? "14:00" : "19:00") + '" aria-label="' + d[1] + ' closing"></td>' +
+      '<td class="closed"><label><input type="checkbox" name="' + d[0] + '_closed"> closed</label></td>';
+    hoursTable.appendChild(tr);
+    var cb = tr.querySelector('input[type=checkbox]');
+    cb.addEventListener("change", function () {
+      tr.querySelectorAll("input[type=time]").forEach(function (t) { t.disabled = cb.checked; });
+    });
+  });
+
+  // Min date for start
+  var startInput = document.getElementById("start_date");
+  startInput.min = new Date().toISOString().slice(0, 10);
+
+  // Conditional fields
+  function toggle(id, show) {
+    document.getElementById(id).classList.toggle("show", !!show);
+  }
+  function updateConditionals() {
+    toggle("business_other_wrap", form.business_type.value === "Other");
+    var sun = form.querySelector('input[name=sunday_open]:checked');
+    toggle("sunday_hours_wrap", sun && sun.value === "Yes");
+    var nets = checkedValues("networks");
+    toggle("experience_wrap", nets.length && nets.indexOf("None") === -1);
+  }
+  form.addEventListener("change", function (e) {
+    // "None" is exclusive in network and equipment lists
+    if (e.target.type === "checkbox" && (e.target.name === "networks" || e.target.name === "equipment")) {
+      var exclusive = e.target.name === "networks" ? "None" : "None of these";
+      var boxes = form.querySelectorAll('input[name=' + e.target.name + ']');
+      if (e.target.checked) {
+        boxes.forEach(function (b) {
+          if (e.target.value === exclusive ? b !== e.target : b.value === exclusive) b.checked = false;
+        });
+      }
+    }
+    updateConditionals();
+    var f = e.target.closest(".field");
+    if (f && f.classList.contains("invalid")) validateStep(current, true);
+  });
+
+  function checkedValues(name) {
+    return Array.prototype.map.call(form.querySelectorAll('input[name=' + name + ']:checked'), function (i) { return i.value; });
+  }
+  function radioValue(name) {
+    var r = form.querySelector('input[name=' + name + ']:checked');
+    return r ? r.value : "";
+  }
+
+  // Validation
+  function mark(el, ok) {
+    var f = el.closest(".field");
+    if (f) f.classList.toggle("invalid", !ok);
+    return ok;
+  }
+  function filled(el) { return el.value.trim() !== ""; }
+
+  function validateStep(n, quiet) {
+    var ok = true;
+    function check(el, cond) { if (!mark(el, cond)) ok = false; }
+
+    if (n === 1) {
+      check(form.shop_name, filled(form.shop_name));
+      check(form.business_type, filled(form.business_type));
+      if (form.business_type.value === "Other") check(form.business_type_other, filled(form.business_type_other));
+      else mark(form.business_type_other, true);
+      check(form.street, filled(form.street));
+      check(form.postcode, /^[A-Za-z0-9 \-]{3,10}$/.test(form.postcode.value.trim()));
+      check(form.city, filled(form.city));
+      var hoursOk = true, anyOpen = false;
+      DAYS.forEach(function (d) {
+        if (form[d[0] + "_closed"].checked) return;
+        anyOpen = true;
+        var o = form[d[0] + "_open"].value, c = form[d[0] + "_close"].value;
+        if (!o || !c || c <= o) hoursOk = false;
+      });
+      check(hoursTable, hoursOk && anyOpen);
+      var sun = radioValue("sunday_open");
+      check(form.querySelector('input[name=sunday_open]'), sun !== "");
+      if (sun === "Yes") {
+        check(form.sun_open, filled(form.sun_open));
+        check(form.sun_close, filled(form.sun_close) && form.sun_close.value > form.sun_open.value);
+      } else { mark(form.sun_open, true); mark(form.sun_close, true); }
+    }
+    if (n === 2) {
+      var m2 = parseFloat(form.storage_m2.value);
+      check(form.storage_m2, !isNaN(m2) && m2 >= 0.5);
+      check(form.parcels_per_day, filled(form.parcels_per_day));
+      check(form.querySelector('input[name=overnight_storage]'), radioValue("overnight_storage") !== "");
+      check(form.querySelector('input[name=equipment]'), checkedValues("equipment").length > 0);
+      check(form.staff_count, filled(form.staff_count));
+    }
+    if (n === 3) {
+      var nets = checkedValues("networks");
+      check(form.querySelector('input[name=networks]'), nets.length > 0);
+      if (nets.length && nets.indexOf("None") === -1) {
+        check(form.querySelector('input[name=satisfaction]'), radioValue("satisfaction") !== "");
+      } else { mark(form.querySelector('input[name=satisfaction]'), true); }
+    }
+    if (n === 4) {
+      check(form.querySelector('input[name=services]'), checkedValues("services").length > 0);
+      check(form.querySelector('input[name=compensation]'), radioValue("compensation") !== "");
+      check(startInput, filled(startInput) && startInput.value >= startInput.min);
+    }
+    if (n === 5) {
+      check(form.contact_name, filled(form.contact_name));
+      check(form.phone, /^[+0-9][0-9 ()\/\-]{5,}$/.test(form.phone.value.trim()));
+      check(form.email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim()));
+      check(form.consent, form.consent.checked);
+    }
+    if (!quiet || !ok) stepError.classList.toggle("show", !ok);
+    if (ok) stepError.classList.remove("show");
+    return ok;
+  }
+
+  // Navigation
+  function render() {
+    steps.forEach(function (s) { s.classList.toggle("current", +s.dataset.step === current); });
+    stepItems.forEach(function (li, i) {
+      li.classList.toggle("active", i + 1 === current);
+      li.classList.toggle("done", i + 1 < current);
+    });
+    document.getElementById("progressFill").style.width = ((current - 1) / TOTAL * 100) + "%";
+    document.getElementById("progressText").textContent = "Step " + current + " of " + TOTAL + ": " + STEP_TITLES[current - 1];
+    backBtn.hidden = current === 1;
+    nextBtn.textContent = current === TOTAL ? "Finish and review" : "Next";
+    stepError.classList.remove("show");
+  }
+  function scrollTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+  nextBtn.addEventListener("click", function () {
+    if (!validateStep(current)) {
+      var first = form.querySelector("fieldset.current .field.invalid");
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (current < TOTAL) { current++; render(); scrollTop(); }
+    else showSummary();
+  });
+  backBtn.addEventListener("click", function () {
+    if (current > 1) { current--; render(); scrollTop(); }
+  });
+
+  // Collect answers
+  function collect() {
+    var hours = {};
+    DAYS.forEach(function (d) {
+      hours[d[1]] = form[d[0] + "_closed"].checked ? "Closed"
+        : form[d[0] + "_open"].value + " to " + form[d[0] + "_close"].value;
+    });
+    var sun = radioValue("sunday_open");
+    hours.Sunday = sun === "Yes" ? form.sun_open.value + " to " + form.sun_close.value : "Closed";
+    var nets = checkedValues("networks");
+    var hasNet = nets.length && nets.indexOf("None") === -1;
+    return {
+      meta: {
+        questionnaire: "PUDO partner questionnaire (demo, not an official J&T Express form)",
+        created_at: new Date().toISOString()
+      },
+      shop: {
+        name: form.shop_name.value.trim(),
+        business_type: form.business_type.value === "Other"
+          ? "Other: " + form.business_type_other.value.trim() : form.business_type.value,
+        street: form.street.value.trim(),
+        postcode: form.postcode.value.trim(),
+        city: form.city.value.trim(),
+        opening_hours: hours,
+        open_on_sunday: sun
+      },
+      capacity: {
+        storage_space_m2: parseFloat(form.storage_m2.value),
+        expected_parcels_per_day: form.parcels_per_day.value,
+        overnight_storage: radioValue("overnight_storage"),
+        equipment: checkedValues("equipment"),
+        staff_on_duty: form.staff_count.value,
+        languages: form.languages.value.trim()
+      },
+      experience: {
+        networks: nets,
+        other_networks: hasNet ? form.networks_other.value.trim() : "",
+        satisfaction: hasNet ? radioValue("satisfaction") : "",
+        notes: hasNet ? form.experience_notes.value.trim() : ""
+      },
+      interest: {
+        services: checkedValues("services"),
+        compensation_model: radioValue("compensation"),
+        earliest_start: startInput.value,
+        notes: form.interest_notes.value.trim()
+      },
+      contact: {
+        name: form.contact_name.value.trim(),
+        phone: form.phone.value.trim(),
+        email: form.email.value.trim(),
+        preferred_method: radioValue("contact_method"),
+        consent_demo: form.consent.checked
+      }
+    };
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmt(v) {
+    if (Array.isArray(v)) return v.length ? v.join(", ") : "None";
+    if (v === true) return "Yes";
+    if (v === false) return "No";
+    if (v === "" || v === null || v === undefined || (typeof v === "number" && isNaN(v))) return "Not specified";
+    return v;
+  }
+  function label(key) {
+    var s = key.replace(/_/g, " ").replace(/\bm2\b/, "(m²)");
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  var lastData = null;
+  function showSummary() {
+    lastData = collect();
+    var titles = { shop: "1. Shop", capacity: "2. Capacity", experience: "3. Experience", interest: "4. Interest", contact: "5. Contact" };
+    var html = "";
+    Object.keys(titles).forEach(function (sec) {
+      html += '<div class="sum-section"><h3>' + titles[sec] + '</h3><dl class="sum">';
+      var obj = lastData[sec];
+      Object.keys(obj).forEach(function (k) {
+        if (k === "opening_hours") {
+          Object.keys(obj[k]).forEach(function (day) {
+            html += "<dt>" + esc(day) + "</dt><dd>" + esc(obj[k][day]) + "</dd>";
+          });
+        } else {
+          html += "<dt>" + esc(label(k)) + "</dt><dd>" + esc(fmt(obj[k])) + "</dd>";
+        }
+      });
+      html += "</dl></div>";
+    });
+    document.getElementById("summaryContent").innerHTML = html;
+    document.getElementById("progressFill").style.width = "100%";
+    stepItems.forEach(function (li) { li.classList.remove("active"); li.classList.add("done"); });
+    document.getElementById("progressText").textContent = "Completed: please review your answers";
+    form.style.display = "none";
+    summary.classList.add("show");
+    scrollTop();
+  }
+
+  document.getElementById("downloadBtn").addEventListener("click", function () {
+    if (!lastData) return;
+    var blob = new Blob([JSON.stringify(lastData, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    var slug = (lastData.shop.name || "shop").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    a.href = url;
+    a.download = "pudo-answers-" + (slug || "shop") + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+  document.getElementById("editBtn").addEventListener("click", function () {
+    summary.classList.remove("show");
+    form.style.display = "";
+    current = 1;
+    render();
+    scrollTop();
+  });
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    form.reset();
+    form.querySelectorAll(".invalid").forEach(function (f) { f.classList.remove("invalid"); });
+    hoursTable.querySelectorAll("input[type=time]").forEach(function (t) { t.disabled = false; });
+    lastData = null;
+    summary.classList.remove("show");
+    form.style.display = "";
+    current = 1;
+    updateConditionals();
+    render();
+    scrollTop();
+  });
+
+  // Prevent any submission (Enter key)
+  form.addEventListener("submit", function (e) { e.preventDefault(); nextBtn.click(); });
+
+  updateConditionals();
+  render();
+})();
+</script>
+</body>
+</html>
